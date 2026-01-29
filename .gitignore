@@ -1,0 +1,32 @@
+# User environment (copy from .env.example and edit)
+.env
+
+# Offline media directory
+offline-media/
+
+# Generated files
+*.yaml
+!*.example.yaml
+ocp-values-generated.yaml
+
+# Log files
+*.log
+/tmp/prometheus_*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Helm downloaded charts
+*.tgz
+!offline-media/charts/*.tgz
+
+# Downloaded helm script
+get_helm.sh
+kubectl

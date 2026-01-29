@@ -1,0 +1,46 @@
+# CI: ShellCheck and script smoke tests (--help)
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck
+        run: shellcheck scripts/*.sh || true
+        # Remove "|| true" to fail the job on any ShellCheck warning
+
+  smoke:
+    name: Script smoke (--help)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh
+
+      - name: install.sh --help
+        run: ./scripts/install.sh --help
+
+      - name: upgrade.sh --help
+        run: ./scripts/upgrade.sh --help
+
+      - name: uninstall.sh --help
+        run: ./scripts/uninstall.sh --help
+
+      - name: download.sh --help
+        run: ./scripts/download.sh --help
+
+      - name: load-images.sh --help
+        run: ./scripts/load-images.sh --help
